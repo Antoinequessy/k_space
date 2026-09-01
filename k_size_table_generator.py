@@ -7,8 +7,8 @@ from fractions import Fraction
 
 ## Parametres d'entree du systeme (N**D)
 
-N = 6          ## Taille du systeme, doit etre paire
-D = 2          ## Dimension du systeme
+N = 2          ## Taille du systeme, doit etre paire
+D = 1          ## Dimension du systeme
 
 
 def generate_table(N, D, filename="block_sizes.csv"):
@@ -42,7 +42,7 @@ def generate_table(N, D, filename="block_sizes.csv"):
     return rows
  
 
-rows = generate_table(N, D, "6x6.csv")
+rows = generate_table(N, D)
 
 df = pd.DataFrame(rows)
 df = df.sort_values(["N_e", "S_z"] + [f"K_{i+1} (\u03C0)" for i in range(D)]).reset_index(drop=True)
@@ -50,5 +50,5 @@ df = df.sort_values(["N_e", "S_z"] + [f"K_{i+1} (\u03C0)" for i in range(D)]).re
 pd.set_option("display.max_rows", None)
 pd.set_option("display.width", 120)
 
-#print(df.to_string(index=False))
+print(df.to_string(index=False))
 

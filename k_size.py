@@ -12,8 +12,8 @@ import time
 # Sz represente le spin total en z du systeme (entier)
 # K represente le vecteur moment total du systeme (en multiples de pi), la dimension du vecteur representant la dimension du systeme
 
-N = 2
-N_e = 8
+N = 4
+N_e = 4
 S_z = 0
 K = [0, 0]
 
