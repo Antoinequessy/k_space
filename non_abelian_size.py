@@ -2,6 +2,7 @@ import itertools
 import numpy as np
 from math import comb
 from copy import deepcopy
+
 np.set_printoptions(precision=3, linewidth=150, suppress=True)
 
 ####################################################
