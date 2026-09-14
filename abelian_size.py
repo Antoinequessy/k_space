@@ -7,18 +7,19 @@ np.set_printoptions(precision=3, linewidth=150, suppress=True)
 
 ## Entree
 
-#generator = np.array([[1, 0, 3, 2], [2, 3, 0, 1]])
+generator = np.array([[1,0,3,2],[2,3,0,1]])
 #generator = np.array([[3,4,5,0,1,2],[1,2,0,4,5,3]])
 #generator = np.array([[3,1,2,0],[0,2,1,3]])
-generator = np.array([[0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15], [15, 11, 7, 3, 14, 10, 6, 2, 13, 9, 5, 1, 12, 8, 4, 0]])
-#generator = np.array([[12, 8, 4, 0, 13, 9, 5, 1, 14, 10, 6, 2, 15, 11, 7, 3]])
-#generator = np.array([[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0]])
-#generator = np.array([[1, 2, 3, 0]])
+#generator = np.array([[0,4,8,12,1,5,9,13,2,6,10,14,3,7,11,15],[15,11,7,3,14,10,6,2,13,9,5,1,12,8,4,0]])
+#generator = np.array([[12,8,4,0,13,9,5,1,14,10,6,2,15,11,7,3]])
+#generator = np.array([[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0]])
+#generator = np.array([[1,2,3,0]])
 #generator = np.array([[1,2,0]])
+#generator = np.array([[0,2,1,3],[3,1,2,0]])
 #generator = np.array([[1,0,3,2],[2,3,0,1]])
 
 # Parametres du systeme
-N_e = 16
+N_e = 4
 S_z = 0
 
 # Parametres du sous-espace de Fock
@@ -26,8 +27,8 @@ n_up = (N_e + S_z) // 2
 n_down = (N_e - S_z) // 2
 
 ng, Ns = generator.shape
-#print(f'N_sites == Ns = {Ns}')
-#print(f'N_generators == ng = {ng}')
+#print(f"N_sites == Ns = {Ns}")
+#print(f"N_generators == ng = {ng}")
 
 
 
@@ -68,7 +69,6 @@ def permutation_power(perm, k):
         result = perm[result]
     return result
 
-
 def permutation_order(perm):
     """
     Retourne l'ordre d'une permutation 
@@ -76,8 +76,7 @@ def permutation_order(perm):
     la permutation doit etre appliquee
     avant de retrouver l'etat initial
     """
-
-    
+ 
     result = np.arange(len(perm))
     for k in range(1, len(perm) + 1):
         result = perm[result]
@@ -87,7 +86,7 @@ def permutation_order(perm):
 
 # Ordre du/des generateur(s)
 orbitLength = [permutation_order(generator[ii]) for ii in range(ng)]
-#print("\nOrdre des générateurs :", orbitLength)
+#print(f"\nOrdre des générateurs : {orbitLength}")
 
 
 
@@ -119,7 +118,7 @@ for coordinates in group_coordinates:
 
 
 
-# Cycles
+## Cycles
 
 def cycle_lengths(perm):
     """
@@ -182,7 +181,7 @@ for gg, perm in enumerate(group_permutations):
     cycles = cycle_lengths(perm)
     poly = alpha_g(cycles, Ns)
 
-    # Coefficient du terme en t**n_up ou t**n_down
+    # Coefficient du terme en t**n_up et t**n_down
     alpha_up[gg] = poly[n_up]
     alpha_down[gg] = poly[n_down]
 
@@ -210,14 +209,14 @@ for irrep in group_coordinates:
             chi *= np.exp((2j*np.pi*irrep[ii]*group_element[ii])/orbitLength[ii])
 
         # Caractère de l'espace de Fock
-        chi_H = alpha_up[gg] * alpha_down[gg]
+        chi_H = alpha_up[gg]*alpha_down[gg]
 
         # Dimension du bloc de symetrie mu
         dimH += chi*chi_H
     dimH /= G
     dimH_real = int(np.round(np.real(dimH)))
 
-    # Dimension du bloc total (n_e, S_z)
+    # Dimension du bloc total (N_e, S_z)
     dimH_total += dimH_real
 
     print(f"irrep = {irrep} ==> dim(H_mu) = {dimH_real}")
